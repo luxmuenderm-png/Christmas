@@ -1,0 +1,383 @@
+@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Playpen+Sans+Thai:wght@400;700&display=swap');
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    font-family: "Mountains of Christmas", "Playpen Sans Thai", sans-serif;
+}
+
+html,
+body {
+    overflow: hidden;
+    touch-action: none;
+}
+
+body {
+    margin: 0px;
+}
+
+#start-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #24543C;
+    color: #FFF4DF;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 200;
+    transition: opacity 0.8s, visibility 0.8s;
+}
+
+#start-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+#welcome-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin: 0px;
+    min-height: 100vh;
+    overflow: hidden;
+
+    background-color: #F7A8C8;
+}
+
+#welcome-section h1 {
+    color: #B92D42;
+    margin: 0px;
+}
+
+#welcome-section p {
+    color: #453A3A;
+    margin: 5px;
+}
+
+#gift-button {
+    border: none;
+    border-radius: 20px;
+    background-color: #E8BD66;
+    color: #8F2436;
+    cursor: pointer;
+
+    height: 35px;
+    width: 200px;
+    font-size: 15px;
+}
+
+#gift-button:hover {
+    background-color: #F5D58A;
+}
+
+#gift-overlay {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease;
+    z-index: 100;
+}
+
+#gift-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+#gift-box {
+    width: 200px;
+    height: auto;
+}
+
+@keyframes gift-box-fall {
+    0% { transform: translateY(-100vh) scale(0.8); opacity: 0; }
+    70% { transform: translateY(15px) scale(1.03); opacity: 1; }
+    85% { transform: translateY(-6px) scale(0.99); }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes gift-box-shake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+}
+
+@keyframes gift-box-pop {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(1.2); opacity: 0; }
+}
+
+#gift-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 400px;
+    height: auto;
+    margin: 0;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+    pointer-events: none;
+    z-index: 110;
+}
+
+@keyframes gift-card-pop {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    85% { transform: translate(-50%, -50%) scale(1.6); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.5); opacity: 1; }
+}
+
+#content-1 {
+    position: absolute;
+    bottom: 80px;
+    left: 20px;
+    right: 20px;
+    margin: 0px;
+    text-align: center;
+    opacity: 0;
+    z-index: 120;
+}
+
+#welcome-section #content-1 {
+    color: rgba(255, 255, 255, 0.63);
+}
+
+@keyframes show-text {
+    0% {opacity: 0;}
+    100% {opacity: 1;}
+}
+
+#gift-box.active {
+    animation:
+        gift-box-fall 0.7s ease-in-out forwards,
+        gift-box-shake 0.1s ease-in-out 0.7s 10 forwards,
+        gift-box-pop 0.2s ease-in 1.7s forwards;
+}
+
+#gift-card.active {
+    pointer-events: auto;
+    animation: gift-card-pop 0.2s ease-in-out 1.9s forwards;
+}
+
+#content-1.active {
+    animation: show-text 0.2s ease-in-out forwards;
+}
+
+.snow {
+    position: absolute;
+    top: -10px;
+    background-color: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    pointer-events: none;
+    z-index: 50;
+    animation: snow-fall linear infinite;
+}
+
+@keyframes snow-fall {
+    to {
+        top: 100%;
+        transform: translateX(30px);
+    }
+}
+
+#memories-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    min-height: 100vh;
+    background-color: #F7a8c8;
+}
+
+#memories-section h1 {
+    color: #B92D42;
+    margin-top: 25px;
+    margin-bottom: 30px;
+}
+
+#photo-wall {
+    position: relative;
+    transform: translateY(-50px);
+    width: 100%;
+    height: 100vh
+}
+
+#photo-wall img {
+    position: absolute;
+    height: 400px;
+    width: auto;
+}
+
+#Card1 {
+    top: 4%;
+    left: 3%;
+    transform: rotate(-12deg);
+}
+
+#Card2 {
+    top: 25%;
+    left: 15%;
+    transform: rotate(5deg);
+}
+
+#Card3 {
+    top: 10%;
+    left: 29%;
+    transform: rotate(10deg);
+}
+
+#Card4 {
+    top: 17%;
+    left: 45%;
+    transform: rotate(-10deg);
+}
+
+#Card5 {
+    top: 0%;
+    left: 60%;
+    transform: rotate(8deg);
+}
+
+#Card6 {
+    top: 35%;
+    left: 74%;
+    transform: rotate(20deg);
+}
+
+#photo-wall img:hover {
+    transform: scale(1.25);
+}
+
+#memories-button {
+    transform: translateY(-130px);
+    border: none;
+    border-radius: 20px;
+    background-color: #E8BD66;
+    color: #8F2436;
+    cursor: pointer;
+
+    height: 35px;
+    width: 200px;
+    font-size: 15px;
+}
+
+#memories-button:hover {
+    background-color: #F5D58A;
+}
+
+#final-message-section {
+    display: flex;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 100vh;
+
+    background-color: #24543C;
+}
+
+#message-lines {
+    background-color: #FFF4DF;
+    border-radius: 20px;
+    padding: 10px 24px;
+    margin: 0 16px;
+}
+
+#message-lines p {
+    opacity: 0;
+    color: #453A3A;
+    transform: translateY(15px);
+    transition: all 0.8s ease;
+}
+
+#message-lines p.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#message-lines p.message-1 { color: #453A3A; }
+#message-lines p.message-2 { color: #B92D42; }
+
+#memories-section {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    justify-content: flex-start;
+    overflow: hidden;
+}
+
+#memories-button {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+@media (max-width: 600px) {
+    #welcome-section { min-height: 100dvh; }
+
+    /* การ์ดไม่ล้นจอ (ขยาย 1.5 เท่าแล้วได้ประมาณ 90%) */
+    #gift-card {
+        width: min(400px, 60vw);
+        max-height: 50dvh;
+        object-fit: contain;
+    }
+    #content-1 { bottom: 40px; font-size: 14px; }
+
+    /* รูปความทรงจำ เรียง 2 คอลัมน์ 3 แถว */
+    #memories-section h1 { font-size: 20px; margin: 20px 10px; text-align: center; }
+    #photo-wall {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        flex: 1;
+        min-height: 0;
+        height: auto;
+        transform: none;
+        box-sizing: border-box;
+        padding: 0 20px 75px;
+    }
+    #photo-wall img {
+        position: static;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        object-fit: contain;
+    }
+
+    /* หน้าคำอวยพร: ถ้ายาวเกินจอ ให้ปัดดูเฉพาะในหน้านี้ได้ */
+    #final-message-section {
+        height: 100dvh;
+        min-height: 0;
+        justify-content: flex-start;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        touch-action: pan-y;
+    }
+    #final-message-section > * { flex-shrink: 0; }
+    #final-message-section > :first-child { margin-top: auto; padding: 0 10px; font-size: 22px; }
+    #final-message-section > :last-child { margin-bottom: auto; }
+    #message-lines { padding: 8px 16px; font-size: 14px; }
+    #message-lines p { margin: 8px 0; }
+}
